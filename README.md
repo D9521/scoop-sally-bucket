@@ -1,141 +1,85 @@
-# Personal Scoop Bucket — Sally + RPG Maker VX Ace RTP
+# Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是你的個人 Scoop Bucket，目前包含兩個套件：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **11 款軟體套件**：
 
-1. **Sally** — 輕量雙面板 Windows 文件管理器。
-2. **RPG Maker VX Ace RTP** — VX Ace 遊戲所需的官方 Runtime Package。
+1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
+2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
+3. **CodexHost** — 跨桌面、Web 與行動裝置的統一編程 Agent 工作區。
+4. **Geek Uninstaller** — 輕量免安裝的 Windows 軟體徹底反安裝工具。
+5. **Pulse** — 現代化的 Windows 檔案管理器，強化瀏覽、搜尋與檔案整理體驗。
+6. **LinguaGacha** — 支援漫畫、遊戲、音視訊與電子書的全能 AI 翻譯 Agent 工具。
+7. **Locale Emulator** — Windows 區域與語言模擬器（常用於日文遊戲與非 Unicode 軟體）。
+8. **Winhance** — Windows 系統最佳化、自訂與增強工具。
+9. **LumenPDF** — 基於 C++20 與 MuPDF 打造的輕量快速 Windows PDF 閱讀與編輯器。
+10. **Fushi** — 沉浸式語言學習套件（EPUB 閱讀、影片字幕查詞、有聲書同步與 Anki 挖礦）。
+11. **LANraragi** — 開源漫畫／同人誌歸檔與閱讀伺服器（原生 Windows MSYS2 + Karen 介面版）。
 
 ## 套件清單
 
-| Manifest | 軟體 | 安裝方式 | 版本策略 |
-|---|---|---|---|
-| `bucket/sally.json` | Sally | 一般 per-user Scoop 安裝 | GitHub Releases 自動檢查更新 |
-| `bucket/rpg-vx-ace-rtp.json` | RPG Maker VX Ace RTP | **必須 global + 管理員權限** | 官方目前列為 RTP Ver. 1.00，沒有自動版本 API |
+| Manifest | 軟體 | 授權協議 | 安裝方式 | 版本與自動更新策略 |
+|---|---|---|---|---|
+| `bucket/sally.json` | Sally | `GPL-2.0-or-later` | 一般 per-user Scoop 安裝（x64 / x86 / ARM64） | GitHub Releases + 官方 `SHA256SUMS.txt` |
+| `bucket/rpg-vx-ace-rtp.json` | RPG Maker VX Ace RTP | `Proprietary` | **必須 `--global` + 系統管理員權限** | 官方固定為 Ver. 1.00，無自動版本更新 |
+| `bucket/codex-host.json` | CodexHost | `LGPL-3.0-only` | 一般 per-user（x64，Inno Setup 解壓） | GitHub Releases 自動檢查更新 |
+| `bucket/geek-uninstaller.json` | Geek Uninstaller | `Freeware` | 一般 per-user（ZIP 免安裝） | 官網下載頁正則解析 + 固定 `geek.zip` |
+| `bucket/pulse.json` | Pulse | `Apache-2.0` | 一般 per-user（x64，`pre_install` 解包 PPKM） | GitHub Releases 自動檢查更新 |
+| `bucket/linguagacha.json` | LinguaGacha | `Unknown`（開源倉庫未宣告） | 一般 per-user（x64 ZIP，持久化 `userdata`、`log`） | GitHub Releases（`MANUAL_BUILD_v` Tag）自動檢查更新 |
+| `bucket/locale-emulator.json` | Locale Emulator | `LGPL-3.0-only` | 一般 per-user（ZIP 免安裝） | GitHub Releases 自動檢查更新 |
+| `bucket/winhance.json` | Winhance | `PolyForm-Shield-1.0.0` | 一般 per-user（x64，Inno Setup 解壓；執行需管理員權限） | GitHub Releases 自動檢查更新 |
+| `bucket/lumenpdf.json` | LumenPDF | `AGPL-3.0-only` | 一般 per-user（x64 Portable ZIP） | GitHub Releases + 官方 `SHA256SUMS` |
+| `bucket/fushi.json` | Fushi | `GPL-3.0-only` | 一般 per-user（x64，Inno Setup 解壓） | GitHub Releases 自動檢查更新 |
+| `bucket/lanraragi.json` | LANraragi | `MIT` | 一般 per-user（x64 原生 Windows MSI 解壓） | GitHub Releases（`v.` Tag）自動檢查更新 |
 
-官方來源：
+### 官方來源
 
-- Sally 專案：https://github.com/0xeb/sally
-- Sally 下載頁：https://get-sally.app/download/
-- RPG Maker VX Ace RTP：https://www.rpgmakerweb.com/run-time-package
-- RTP 官方 EULA：https://www.rpgmakerweb.com/eula
+- Sally：https://github.com/0xeb/sally （下載頁：https://get-sally.app/download/）
+- RPG Maker VX Ace RTP：https://www.rpgmakerweb.com/run-time-package （EULA：https://www.rpgmakerweb.com/eula）
+- CodexHost：https://github.com/BytePioneer-AI/codex-host
+- Geek Uninstaller：https://geekuninstaller.com
+- Pulse：https://github.com/jimmgreen/pulse
+- LinguaGacha：https://github.com/neavo/LinguaGacha
+- Locale Emulator：https://github.com/xupefei/Locale-Emulator
+- Winhance：https://github.com/memstechtips/Winhance
+- LumenPDF：https://github.com/jimmgreen/LumenPDF
+- Fushi：https://github.com/hajisensai/Fushi
+- LANraragi：https://github.com/Difegue/LANraragi
 
-## 重要：初始化 SHA-256
+## 快速加入 Bucket 與安裝
 
-本專案不猜測或虛構任何下載檔案的雜湊值。初始 Manifest 中的 hash 是待初始化提示字串；**在初始化完成之前，不要發布或安裝 Bucket**。
-
-### 1. 初始化 Sally
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\scripts\Update-SallyManifest.ps1
-```
-
-腳本會查詢 Sally GitHub Releases，下載官方 `SHA256SUMS.txt`，驗證 x64、x86、ARM64 三個 ZIP 的 SHA-256，然後更新 `bucket/sally.json`。
-
-### 2. 初始化 RPG Maker VX Ace RTP
-
-```powershell
-.\scripts\Initialize-RtpManifest.ps1
-```
-
-RTP 官方網站提供 ZIP 下載，但頁面沒有公布可直接使用的 SHA-256 校驗清單。此腳本會：
-
-1. 從官方 `assets.rpgmakerweb.com` 網域下載 `RPGVXAce_RTP.zip`。
-2. 檢查檔案大小及 ZIP 結構。
-3. 確認 ZIP 內含 `RPGVXAce_RTP100/Setup.exe` 和 `Setup-1.bin`。
-4. 計算下載檔案的 SHA-256。
-5. 將 hash 寫入 `bucket/rpg-vx-ace-rtp.json`。
-6. 刪除暫存下載檔。
-
-首次初始化會下載約 186 MiB 的官方 ZIP。這個 hash 是你首次從官方 HTTPS 網址取得檔案後建立的完整性鎖定值，不是發行商簽署的獨立 checksum；請確認下載來源和網域正確後再提交。
-
-### 3. 檢查所有 Manifest
-
-```powershell
-.\scripts\Test-Bucket.ps1
-```
-
-測試會在任一套件的 hash 尚未初始化時失敗，避免把未驗證的 Manifest 推送到 GitHub。
-
-## 專案結構
-
-```text
-scoop-sally-bucket/
-├─ .github/
-│  └─ workflows/
-│     ├─ ci.yml
-│     └─ excavator.yml
-├─ bin/
-│  └─ auto-pr.ps1
-├─ bucket/
-│  ├─ sally.json
-│  └─ rpg-vx-ace-rtp.json
-├─ scripts/
-│  ├─ Update-SallyManifest.ps1
-│  ├─ Initialize-RtpManifest.ps1
-│  └─ Test-Bucket.ps1
-├─ .gitattributes
-├─ .gitignore
-├─ LICENSE
-└─ README.md
-```
-
-## 建立 GitHub Repository
-
-建議建立 Public repository，例如：
-
-```text
-scoop-sally-bucket
-```
-
-在 `bin/auto-pr.ps1` 中，把：
-
-```text
-YOUR_GITHUB_USERNAME/scoop-sally-bucket:main
-```
-
-替換成自己的 GitHub 帳號。
-
-完成兩個套件的 hash 初始化並通過測試後，在專案根目錄執行：
-
-```powershell
-git init
-git branch -M main
-git add .
-git commit -m "Initial personal Scoop bucket"
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/scoop-sally-bucket.git
-git push -u origin main
-```
-
-將命令中的 `YOUR_GITHUB_USERNAME` 換成自己的 GitHub 使用者名稱。
-
-### 啟用 GitHub Actions
-
-在 GitHub Repository：
-
-1. 打開 **Settings → Actions → General**。
-2. 允許工作流程使用所需 Actions。
-3. 在 Workflow permissions 中選擇 **Read and write permissions**，讓 Excavator 能提交更新。
-4. 保存設定。
-
-`ci.yml` 會在 push、PR 時執行本地 Manifest 驗證。`excavator.yml` 每四小時檢查 Sally 的 GitHub Releases 更新。RTP 是固定的官方 Ver. 1.00 套件，沒有 `checkver` / `autoupdate`，不會被當成每小時變動的應用程式。
-
-## 安裝 Sally
-
-先安裝 Git 並添加 Bucket：
+先安裝 Git（若尚未安裝）並加入本 Bucket：
 
 ```powershell
 scoop install git
-scoop bucket add sallybucket https://github.com/YOUR_GITHUB_USERNAME/scoop-sally-bucket
+scoop bucket add sallybucket https://github.com/D9521/scoop-sally-bucket
 ```
 
-安裝及更新 Sally：
+安裝一般 per-user 套件（依需求選擇）：
 
 ```powershell
 scoop install sallybucket/sally
-scoop update
-scoop update sally
+scoop install sallybucket/codex-host
+scoop install sallybucket/geek-uninstaller
+scoop install sallybucket/pulse
+scoop install sallybucket/linguagacha
+scoop install sallybucket/locale-emulator
+scoop install sallybucket/winhance
+scoop install sallybucket/lumenpdf
+scoop install sallybucket/fushi
+scoop install sallybucket/lanraragi
 ```
+
+更新所有套件：
+
+```powershell
+scoop update
+scoop update *
+```
+
+> **提示**：Inno Setup 與 PPKM 解包相關套件（`codex-host`、`winhance`、`fushi`、`pulse`）依賴 Scoop 常用解壓工具，建議先安裝 `scoop install 7zip innounp`。
+
+## 各套件使用注意事項
+
+### 1. Sally
 
 Sally 內建更新檢查建議設定為 **Never**，避免 Scoop 和 Sally 內建更新器同時修改安裝目錄：
 
@@ -149,9 +93,42 @@ HKEY_CURRENT_USER\Software\Sally
 
 建議使用 Sally 的 **Options → Export Configuration** 定期備份設定。
 
+### 2. Pulse
+
+- Pulse 官方自 `v1.0.58` 起不再提供獨立免安裝 ZIP。
+- 本 Manifest 會下載官方 `PulseSetup-<version>.exe`，並在 `pre_install` 階段以 `7z` 與 PowerShell 直接解包其內建 `PPKM` 封裝至 Scoop 目錄，達成免安裝便攜使用且不寫入系統服務；如需啟用全盤索引服務（PulseIndex）等選用功能，可於 Pulse 內部設定中啟用。
+
+### 3. LinguaGacha
+
+- `bin` 已建立 `linguagacha`（對應 `app.exe`）與 `linguagacha-cli`（對應 `cli.exe`）指令別名，避免與系統其他通用名稱衝突。
+- `userdata` 與 `log` 目錄已設定於 `persist` 中，後續 `scoop update linguagacha` 時會完整保留使用者的設定檔、API 金鑰、術語表、預設與紀錄。
+
+### 4. Locale Emulator
+
+- 為遵守不於安裝腳本自動寫入系統登錄檔的原則，安裝後請手動執行安裝目錄內的 `LEInstaller.exe` 一次，以註冊 Windows 檔案總管右鍵選單。
+- 內建 `LEProc.exe` 與 `LEGUI.exe` 兩個指令入口，並建立「Locale Emulator」開始功能表捷徑。
+
+### 5. Winhance
+
+- 套件透過 `innosetup: true` 解壓出 `Winhance.exe`，不觸發系統安裝精靈。
+- 由於 Winhance 涉及修改 Windows 系統設定與最佳化項目，執行時需要**系統管理員權限**。
+
+### 6. LANraragi
+
+- 官方 Release 已提供不依賴 WSL／Docker 的原生 Windows `LANraragi.msi`（內建 MSYS2 Perl、Redis 與 `Karen.exe` 系統匣 GUI）。
+- 本 Manifest 透過 `extract_dir: "AppDataFolder\\LANraragi"` 解壓，並提供 `lanraragi` 指令別名與「LANraragi」開始功能表捷徑。
+- `Karen.exe` 介面需要 **Windows App SDK Runtime（v2.4 以上）**；若啟動失敗，請至微軟官網下載安裝 [Windows App SDK Runtime](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/downloads)。
+
+### 7. CodexHost、Fushi、LumenPDF 與 Geek Uninstaller
+
+- **CodexHost**：以 `innosetup: true` 解壓，提供 `bin\codexhost.exe` 與 `bin\codexhost-start.exe`，捷徑指向官方啟動器 `bin\codexhost-start.exe`。
+- **Fushi**：以 `innosetup: true` 解壓，提供 `fushi.exe` 與 `fushi_cli.exe`（`{app}\data` 為 Flutter 唯讀應用資產，未納入 `persist` 以避免阻礙更新）。
+- **LumenPDF**：使用官方 Windows x64 Portable ZIP，並於 `autoupdate` 同步驗證官方 `SHA256SUMS`。
+- **Geek Uninstaller**：官方固定使用 `https://geekuninstaller.com/geek.zip`，`checkver` 透過正則表達式解析 `https://geekuninstaller.com/download` 取得最新版本號。
+
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
-RTP 與 Sally 不同。官方 `Setup.exe` 會把 runtime 安裝到共用的 Program Files (x86) 位置，並註冊系統級資訊；因此本 Manifest **會拒絕一般 per-user 安裝**，要求使用 Scoop global install。
+RTP 與一般 Scoop 套件不同。官方 `Setup.exe` 會把 runtime 安裝到共用的 Program Files (x86) 位置，並註冊系統級資訊；因此本 Manifest **會拒絕一般 per-user 安裝**，要求使用 Scoop global install。
 
 ### 1. 確認尚未手動安裝 RTP
 
@@ -193,7 +170,7 @@ scoop install sallybucket/rpg-vx-ace-rtp --global
 
 ### 3. 更新與卸載
 
-RTP 官方頁目前標示 Ver. 1.00，沒有像 Sally GitHub Releases 那樣的版本 API。若官方日後更新檔案，需重新執行：
+RTP 官方頁目前標示 Ver. 1.00，沒有像 GitHub Releases 那樣的版本 API。若官方日後更新檔案，需重新執行：
 
 ```powershell
 .\scripts\Initialize-RtpManifest.ps1
@@ -220,30 +197,79 @@ Manifest 會呼叫官方 `unins000.exe /SILENT`。不要直接刪除 `C:\Program
 
 本 Bucket 只提供官方下載連結和安裝自動化，不會將 RTP ZIP、音樂、圖片或 DLL 重新上傳到 GitHub。使用者仍應閱讀並遵守官方 EULA。
 
-## 自動更新
+## 本地維護與校驗腳本
 
-`.github/workflows/excavator.yml` 每四小時執行 Scoop 官方 GitHub Actions 維護工具：
+本專案不猜測或虛構任何下載檔案的 SHA-256 雜湊值。維護或新增 Manifest 時可使用以下腳本驗證：
 
-- Sally：由 `checkver.github` 檢查正式 Release，依 `autoupdate` 更新版本、下載 URL 和官方 SHA256 清單。
-- RPG Maker VX Ace RTP：目前固定為 Ver. 1.00，不參與自動版本更新。
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
 
-GitHub Actions 排程不是精確定時服務；也可以在 GitHub Actions 頁面手動執行 **Excavator → Run workflow**。
+# 更新 Sally Manifest（讀取官方 SHA256SUMS.txt）
+.\scripts\Update-SallyManifest.ps1
+
+# 初始化或重算 RTP Manifest SHA-256
+.\scripts\Initialize-RtpManifest.ps1
+
+# 檢查 Bucket 內所有 Manifest
+.\scripts\Test-Bucket.ps1
+```
+
+也可直接使用 Scoop 官方輔助腳本針對個別套件進行檢查與格式化：
+
+```powershell
+$scoopBin = "$(scoop prefix scoop)\bin"
+& "$scoopBin\checkver.ps1" * -Dir bucket
+& "$scoopBin\checkhashes.ps1" <app-name> -Dir bucket
+& "$scoopBin\formatjson.ps1" <app-name> -Dir bucket
+```
+
+## 專案結構
+
+```text
+scoop-sally-bucket/
+├─ .github/
+│  └─ workflows/
+│     ├─ ci.yml
+│     └─ excavator.yml
+├─ bin/
+│  └─ auto-pr.ps1
+├─ bucket/
+│  ├─ codex-host.json
+│  ├─ fushi.json
+│  ├─ geek-uninstaller.json
+│  ├─ lanraragi.json
+│  ├─ linguagacha.json
+│  ├─ locale-emulator.json
+│  ├─ lumenpdf.json
+│  ├─ pulse.json
+│  ├─ rpg-vx-ace-rtp.json
+│  ├─ sally.json
+│  └─ winhance.json
+├─ scripts/
+│  ├─ Update-SallyManifest.ps1
+│  ├─ Initialize-RtpManifest.ps1
+│  └─ Test-Bucket.ps1
+├─ .gitattributes
+├─ .gitignore
+├─ LICENSE
+└─ README.md
+```
+
+## 自動更新與 CI
+
+- `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
+- `.github/workflows/excavator.yml`：每四小時執行 Scoop 官方自動維護工作流程：
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 10 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
 
-- Sally 僅從 `github.com/0xeb/sally` 官方 Releases 下載。
-- RTP 僅從 `assets.rpgmakerweb.com` 官方下載連結取得。
-- 不接受空白或未初始化的 SHA-256。
-- RTP 首次 hash 是由本機對官方 HTTPS 下載檔計算；這能固定後續安裝內容，但不等同於廠商簽署的 checksum。
-- 不把 RTP 素材重新打包或上傳到自己的 Bucket。
-- Manifest、PowerShell hooks 和 GitHub Actions 都可能執行程式碼；更新時應審查差異和來源。
+- 所有套件均直接從各自上游官方 GitHub Releases 或官方 HTTPS 網站下載，本倉庫不重新打包或託管任何第三方二進位檔案。
+- 所有 Manifest 的 SHA-256 皆經由官方校驗清單或實際下載原檔計算驗證，不接受空白或捏造的雜湊值。
+- Manifest、`pre_install`／`post_install` PowerShell hooks 與 GitHub Actions 均具有程式碼執行能力，更新時應審查變更差異與來源。
 
 ## 參考資料
 
-- Sally：https://github.com/0xeb/sally
-- Sally Releases：https://github.com/0xeb/sally/releases
-- RPG Maker VX Ace RTP：https://www.rpgmakerweb.com/run-time-package
-- RPG Maker EULA：https://www.rpgmakerweb.com/eula
 - Scoop App Manifests：https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests
 - Scoop Global Installs：https://github.com/ScoopInstaller/Scoop/wiki/Global-Installs
 - Scoop App Manifest Autoupdate：https://github.com/ScoopInstaller/Scoop/wiki/App-Manifest-Autoupdate
