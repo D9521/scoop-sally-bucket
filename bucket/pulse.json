@@ -1,0 +1,65 @@
+{
+    "version": "1.0.62",
+    "description": "A modern file manager for Windows for faster browsing, searching, and organizing",
+    "homepage": "https://github.com/jimmgreen/pulse",
+    "license": "Apache-2.0",
+    "notes": "Pulse stopped providing standalone portable ZIP packages starting from v1.0.58. This manifest unpacks the official PulseSetup PPKM payload portably into the Scoop directory without registering system services.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.62/PulseSetup-1.0.62.exe#/PulseSetup.exe",
+            "hash": "951b5d2a88418965638189da08a2d8fb17e53fc5a5298f4be8e5e49ed1a9e117"
+        }
+    },
+    "pre_install": [
+        "$setup = Join-Path $dir 'PulseSetup.exe'",
+        "$tmp = Join-Path $dir '_ppkm_tmp'",
+        "New-Item -ItemType Directory -Force -Path $tmp | Out-Null",
+        "$7z = Get-HelperPath -Helper 7zip",
+        "& $7z x -y \"-o$tmp\" $setup 2>$null | Out-Null",
+        "$blob = Get-ChildItem -LiteralPath $tmp -File | Select-Object -First 1",
+        "if (-not $blob) { throw 'Failed to extract PPKM payload from PulseSetup.exe.' }",
+        "$fs = [System.IO.File]::OpenRead($blob.FullName)",
+        "try {",
+        "    $hdr = New-Object byte[] 8",
+        "    if ($fs.Read($hdr, 0, 8) -ne 8 -or [System.Text.Encoding]::ASCII.GetString($hdr, 0, 4) -ne 'PPKM') { throw 'Invalid Pulse PPKM payload header.' }",
+        "    $jsonLen = [BitConverter]::ToUInt32($hdr, 4)",
+        "    $jbytes = New-Object byte[] $jsonLen",
+        "    if ($fs.Read($jbytes, 0, $jsonLen) -ne $jsonLen) { throw 'Truncated PPKM manifest header.' }",
+        "    $manifest = ([System.Text.Encoding]::UTF8.GetString($jbytes)) | ConvertFrom-Json",
+        "    $buf = New-Object byte[] 1048576",
+        "    foreach ($entry in $manifest.files) {",
+        "        $outPath = Join-Path $dir ($entry.path -replace '/', '\\')",
+        "        $parent = Split-Path -Parent $outPath",
+        "        if ($parent -and -not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }",
+        "        $outFs = [System.IO.File]::Create($outPath)",
+        "        try {",
+        "            [int64]$rem = $entry.size",
+        "            while ($rem -gt 0) {",
+        "                $toRead = [int][Math]::Min($buf.Length, $rem)",
+        "                $read = $fs.Read($buf, 0, $toRead)",
+        "                if ($read -le 0) { throw \"Unexpected EOF while unpacking $($entry.path).\" }",
+        "                $outFs.Write($buf, 0, $read)",
+        "                $rem -= $read",
+        "            }",
+        "        } finally { $outFs.Dispose() }",
+        "    }",
+        "} finally { $fs.Dispose() }",
+        "Remove-Item -LiteralPath $tmp -Recurse -Force",
+        "Remove-Item -LiteralPath $setup -Force"
+    ],
+    "bin": "pulse.exe",
+    "shortcuts": [
+        [
+            "pulse.exe",
+            "Pulse"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jimmgreen/pulse/releases/download/v$version/PulseSetup-$version.exe#/PulseSetup.exe"
+            }
+        }
+    }
+}
