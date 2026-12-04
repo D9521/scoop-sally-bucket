@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **11 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **12 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -13,6 +13,7 @@
 9. **LumenPDF** — 基於 C++20 與 MuPDF 打造的輕量快速 Windows PDF 閱讀與編輯器。
 10. **Fushi** — 沉浸式語言學習套件（EPUB 閱讀、影片字幕查詞、有聲書同步與 Anki 挖礦）。
 11. **LANraragi** — 開源漫畫／同人誌歸檔與閱讀伺服器（原生 Windows MSYS2 + Karen 介面版）。
+12. **CopyBox** — 純 Rust 原生打造的 Windows 10/11 離線剪貼簿管理器與貼邊效率抽屜。
 
 ## 套件清單
 
@@ -29,6 +30,7 @@
 | `bucket/lumenpdf.json` | LumenPDF | `AGPL-3.0-only` | 一般 per-user（x64 Portable ZIP） | GitHub Releases + 官方 `SHA256SUMS` |
 | `bucket/fushi.json` | Fushi | `GPL-3.0-only` | 一般 per-user（x64，Inno Setup 解壓） | GitHub Releases 自動檢查更新 |
 | `bucket/lanraragi.json` | LANraragi | `MIT` | 一般 per-user（x64 原生 Windows MSI 解壓） | GitHub Releases（`v.` Tag）自動檢查更新 |
+| `bucket/copybox.json` | CopyBox | `MIT` | 一般 per-user（x64 Portable ZIP，持久化 `data` 與 `settings.json`） | GitHub Releases 自動檢查更新 |
 
 ### 官方來源
 
@@ -43,6 +45,7 @@
 - LumenPDF：https://github.com/jimmgreen/LumenPDF
 - Fushi：https://github.com/hajisensai/Fushi
 - LANraragi：https://github.com/Difegue/LANraragi
+- CopyBox：https://github.com/1Than499/CopyBox
 
 ## 快速加入 Bucket 與安裝
 
@@ -66,6 +69,7 @@ scoop install sallybucket/winhance
 scoop install sallybucket/lumenpdf
 scoop install sallybucket/fushi
 scoop install sallybucket/lanraragi
+scoop install sallybucket/copybox
 ```
 
 更新所有套件：
@@ -125,6 +129,12 @@ HKEY_CURRENT_USER\Software\Sally
 - **Fushi**：以 `innosetup: true` 解壓，提供 `fushi.exe` 與 `fushi_cli.exe`（`{app}\data` 為 Flutter 唯讀應用資產，未納入 `persist` 以避免阻礙更新）。
 - **LumenPDF**：使用官方 Windows x64 Portable ZIP，並於 `autoupdate` 同步驗證官方 `SHA256SUMS`。
 - **Geek Uninstaller**：官方固定使用 `https://geekuninstaller.com/geek.zip`，`checkver` 透過正則表達式解析 `https://geekuninstaller.com/download` 取得最新版本號。
+
+### 8. CopyBox
+
+- 採用官方 Windows x64 綠色便攜壓縮包（純 Rust 原生零外部執行期依賴），提供 `CopyBox.exe` 指令入口與「CopyBox」開始功能表捷徑。
+- 預設將剪貼簿資料庫（`clipboard.db`）與圖片（`images/`）持久化至 Scoop `persist\copybox\data`，並於更新／解除安裝前自動備份與還原 `settings.json`，避免升級版本時遺失歷史紀錄與偏好設定。
+- 預設全域呼出快捷鍵為 `Alt + V`（或滑鼠移至螢幕邊緣自動喚出側邊欄）。
 
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
@@ -235,6 +245,7 @@ scoop-sally-bucket/
 │  └─ auto-pr.ps1
 ├─ bucket/
 │  ├─ codex-host.json
+│  ├─ copybox.json
 │  ├─ fushi.json
 │  ├─ geek-uninstaller.json
 │  ├─ lanraragi.json
@@ -259,7 +270,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每四小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 10 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 11 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
