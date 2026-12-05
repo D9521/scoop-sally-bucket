@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **12 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **13 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -14,6 +14,7 @@
 10. **Fushi** — 沉浸式語言學習套件（EPUB 閱讀、影片字幕查詞、有聲書同步與 Anki 挖礦）。
 11. **LANraragi** — 開源漫畫／同人誌歸檔與閱讀伺服器（原生 Windows MSYS2 + Karen 介面版）。
 12. **CopyBox** — 純 Rust 原生打造的 Windows 10/11 離線剪貼簿管理器與貼邊效率抽屜。
+13. **MinerU** — OpenDataLab 推出的本地文件解析 CLI 工具（支援 PDF、掃描影像、Office、EPUB、HTML 等轉為 Markdown／JSON）。
 
 ## 套件清單
 
@@ -31,6 +32,7 @@
 | `bucket/fushi.json` | Fushi | `GPL-3.0-only` | 一般 per-user（x64，Inno Setup 解壓） | GitHub Releases 自動檢查更新 |
 | `bucket/lanraragi.json` | LANraragi | `MIT` | 一般 per-user（x64 原生 Windows MSI 解壓） | GitHub Releases（`v.` Tag）自動檢查更新 |
 | `bucket/copybox.json` | CopyBox | `MIT` | 一般 per-user（x64 Portable ZIP，持久化 `data` 與 `settings.json`） | GitHub Releases 自動檢查更新 |
+| `bucket/mineru.json` | MinerU | `LicenseRef-MinerU-Open-Source-License` | 一般 per-user（依賴 `uv` 建立獨立 Python 虛擬環境，持久化 `home` 並設定 `MINERU_HOME`） | PyPI JSON API（Wheel 與官方 SHA-256 自動檢查更新） |
 
 ### 官方來源
 
@@ -46,6 +48,7 @@
 - Fushi：https://github.com/hajisensai/Fushi
 - LANraragi：https://github.com/Difegue/LANraragi
 - CopyBox：https://github.com/1Than499/CopyBox
+- MinerU：https://github.com/opendatalab/MinerU （PyPI：https://pypi.org/project/mineru/）
 
 ## 快速加入 Bucket 與安裝
 
@@ -70,6 +73,7 @@ scoop install sallybucket/lumenpdf
 scoop install sallybucket/fushi
 scoop install sallybucket/lanraragi
 scoop install sallybucket/copybox
+scoop install sallybucket/mineru
 ```
 
 更新所有套件：
@@ -135,6 +139,12 @@ HKEY_CURRENT_USER\Software\Sally
 - 採用官方 Windows x64 綠色便攜壓縮包（純 Rust 原生零外部執行期依賴），提供 `CopyBox.exe` 指令入口與「CopyBox」開始功能表捷徑。
 - 預設將剪貼簿資料庫（`clipboard.db`）與圖片（`images/`）持久化至 Scoop `persist\copybox\data`，並於更新／解除安裝前自動備份與還原 `settings.json`，避免升級版本時遺失歷史紀錄與偏好設定。
 - 預設全域呼出快捷鍵為 `Alt + V`（或滑鼠移至螢幕邊緣自動喚出側邊欄）。
+
+### 9. MinerU
+
+- 本套件封裝的是 **MinerU CLI（`>=4.0`）**（非桌面 GUI 客戶端），依賴 Scoop 的 `uv`，會於 `$dir\venv` 自動建立獨立的 Python（`>=3.11,<3.15`）虛擬環境，並註冊 `mineru`、`mineru-kit`、`mineru-api`、`mineru-models-download`、`mineru-openai-server`、`mineru-router`、`mineru-webui` 等 7 個指令 Shims。
+- 透過 `persist: "home"` 與 `env_set` 自動將使用者環境變數 `MINERU_HOME` 指向 `persist\mineru\home`，確保下載的本地模型、`config.yaml`、Doclib 資料庫與日誌在升級時完整保留且不佔用 C 槽空間。
+- `pre_uninstall` 會在解除安裝或升級前自動呼叫 `mineru server stop` 以避免 Windows 檔案鎖定；日常更新前亦建議先確認本地背景服務已停止。
 
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
@@ -252,6 +262,7 @@ scoop-sally-bucket/
 │  ├─ linguagacha.json
 │  ├─ locale-emulator.json
 │  ├─ lumenpdf.json
+│  ├─ mineru.json
 │  ├─ pulse.json
 │  ├─ rpg-vx-ace-rtp.json
 │  ├─ sally.json
@@ -270,7 +281,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每四小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 11 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 12 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則

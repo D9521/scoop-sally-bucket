@@ -45,6 +45,14 @@
     },
     "checkver": {
         "url": "https://pypi.org/pypi/mineru/json",
-        "jsonpath": "$.info.version"
+        "jsonpath": "$.urls[?(@.packagetype=='bdist_wheel')].url",
+        "regex": "(?<url>https://files\\.pythonhosted\\.org/packages/[^/]+/[^/]+/[^/]+/mineru-([\\d.]+)-py3-none-any\\.whl)"
+    },
+    "autoupdate": {
+        "url": "$matchUrl",
+        "hash": {
+            "url": "https://pypi.org/pypi/mineru/$version/json",
+            "jsonpath": "$.urls[?(@.packagetype=='bdist_wheel')].digests.sha256"
+        }
     }
 }
