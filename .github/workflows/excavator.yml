@@ -3,8 +3,8 @@ name: Excavator
 on:
   workflow_dispatch:
   schedule:
-    # Check for upstream Sally releases every 4 hours.
-    - cron: '37 */4 * * *'
+    # Check for upstream releases every 3 hours.
+    - cron: '37 */3 * * *'
 
 permissions:
   contents: write
