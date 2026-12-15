@@ -1,13 +1,13 @@
 {
-    "version": "1.0.62",
+    "version": "1.0.64",
     "description": "A modern file manager for Windows for faster browsing, searching, and organizing",
     "homepage": "https://github.com/jimmgreen/pulse",
     "license": "Apache-2.0",
     "notes": "Pulse stopped providing standalone portable ZIP packages starting from v1.0.58. This manifest unpacks the official PulseSetup PPKM payload portably into the Scoop directory and wraps pulse.exe to resolve Scoop's 'current' NTFS junction (Pulse rejects reparse-point install paths with ERROR_NOT_SUPPORTED).",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.62/PulseSetup-1.0.62.exe#/PulseSetup.exe",
-            "hash": "951b5d2a88418965638189da08a2d8fb17e53fc5a5298f4be8e5e49ed1a9e117"
+            "url": "https://github.com/jimmgreen/pulse/releases/download/v1.0.64/PulseSetup-1.0.64.exe#/PulseSetup.exe",
+            "hash": "7f7c78a87178ea54b7ba20e95a5d4464079ef0538b8d2affc7f7ae5214200d2d"
         }
     },
     "pre_install": [
