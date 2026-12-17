@@ -1,5 +1,5 @@
 {
-    "version": "0.150.0",
+    "version": "0.151.0",
     "description": "All-in-One Translation Agent Harness for comics, games, audio/video, and ebooks",
     "homepage": "https://github.com/neavo/LinguaGacha",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.150.0/LinguaGacha_v0.150.0_Windows_x64.zip",
-            "hash": "bfb57f7824aa69616621ff796cb99d5f75ee56f37e8fe5ff511c9ceaae4ccdce"
+            "url": "https://github.com/neavo/LinguaGacha/releases/download/MANUAL_BUILD_v0.151.0/LinguaGacha_v0.151.0_Windows_x64.zip",
+            "hash": "ddb10ff7ed7be054749df791620041a748bfb584ca16b57fff635afe9ab2bdf7"
         }
     },
     "bin": [
