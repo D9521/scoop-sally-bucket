@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **15 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **16 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -17,6 +17,7 @@
 13. **MinerU** — OpenDataLab 推出的本地文件解析 CLI 工具（支援 PDF、掃描影像、Office、EPUB、HTML 等轉為 Markdown／JSON）。
 14. **BaRenamer** — 基於 Rust + Slint 打造的輕量快速批量檔案重命名工具（仿 Blue Archive 介面風格）。
 15. **FluxDL** — 基於 aria2 後端 + Rust + Slint 打造的極致輕量現代化桌面端下載管理器。
+16. **Folio Flow** — 基於 Rust、PDFium 與 Iced 打造的輕量流暢 PDF 閱讀、向量標註與頁面編輯工具。
 
 ## 套件清單
 
@@ -37,6 +38,7 @@
 | `bucket/mineru.json` | MinerU | `LicenseRef-MinerU-Open-Source-License` | 一般 per-user（依賴 `uv` 建立獨立 Python 虛擬環境，持久化 `home` 並設定 `MINERU_HOME`） | PyPI JSON API（Wheel 與官方 SHA-256 自動檢查更新） |
 | `bucket/barenamer.json` | BaRenamer | `GPL-3.0-only` | 一般 per-user（x64 Portable ZIP，預設便攜模式並持久化 `data`） | GitHub Releases + 官方 `SHA256SUMS.txt` |
 | `bucket/fluxdl.json` | FluxDL | `GPL-3.0-only` | 一般 per-user（x64 內含 `aria2c.exe` 綠色包，自動啟用便攜模式並持久化 `data`） | GitHub Releases 自動檢查更新 |
+| `bucket/folio-flow.json` | Folio Flow | `MIT` | 一般 per-user（x64 Portable ZIP，含 `folio-flow` CLI 別名） | GitHub Releases + 官方 `.sha256` 校驗檔 |
 
 ### 官方來源
 
@@ -55,6 +57,7 @@
 - MinerU：https://github.com/opendatalab/MinerU （PyPI：https://pypi.org/project/mineru/）
 - BaRenamer：https://github.com/D9521/BaRenamer
 - FluxDL：https://github.com/D9521/FluxDL
+- Folio Flow：https://github.com/kelsoz/Folio-Flow （官網：https://kelsoz.github.io/Folio-Flow/）
 
 ## 快速加入 Bucket 與安裝
 
@@ -82,6 +85,7 @@ scoop install sallybucket/copybox
 scoop install sallybucket/mineru
 scoop install sallybucket/barenamer
 scoop install sallybucket/fluxdl
+scoop install sallybucket/folio-flow
 ```
 
 更新所有套件：
@@ -163,6 +167,11 @@ HKEY_CURRENT_USER\Software\Sally
 
 - 採用官方 Windows x64 開箱即用壓縮包（內附 `aria2c.exe`），提供 `fluxdl.exe` 指令入口與「FluxDL」開始功能表捷徑（為避免與 Scoop `aria2` 套件衝突，不額外建立 `aria2c` Shim）。
 - 安裝階段自動建立 `portable.txt` 啟用綠色便攜模式，並將 `aria2.conf`、`aria2.session` 與 `ui.ini` 持久化至 Scoop `persist\fluxdl\data`。
+
+### 12. Folio Flow
+
+- 採用官方 Windows x64 Portable ZIP（內含 `Folio Flow.exe` 與 `pdfium.dll`），提供 `folio-flow` 指令別名（支援 `--export-markdown` 等 CLI 功能）與「Folio Flow」開始功能表捷徑。
+- `checkver` 支援標準版本與 `-build.x.y` 標籤格式，`autoupdate` 同步驗證官方 `.sha256` 校驗檔。
 
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
@@ -276,6 +285,7 @@ scoop-sally-bucket/
 │  ├─ codex-host.json
 │  ├─ copybox.json
 │  ├─ fluxdl.json
+│  ├─ folio-flow.json
 │  ├─ fushi.json
 │  ├─ geek-uninstaller.json
 │  ├─ lanraragi.json
@@ -301,7 +311,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每三小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 14 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 15 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
