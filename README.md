@@ -43,7 +43,7 @@
 | `bucket/fluxdl.json` | FluxDL | `GPL-3.0-only` | 一般 per-user（x64 內含 `aria2c.exe` 綠色包，自動啟用便攜模式並持久化 `data`） | GitHub Releases 自動檢查更新 |
 | `bucket/folio-flow.json` | Folio Flow | `MIT` | 一般 per-user（x64 Portable ZIP，含 `folio-flow` CLI 別名） | GitHub Releases + 官方 `.sha256` 校驗檔 |
 | `bucket/quiet-md.json` | Quiet (`quiet-md`) | `MIT` | 一般 per-user（x64 Portable ZIP，預設便攜模式持久化 `data`，含 `quiet` CLI） | GitHub Releases + 官方 `.sha256` 校驗檔 |
-| `bucket/winrar-tw.json` | WinRAR 國際中文版 (`winrar-tw`) | `Shareware` | 一般 per-user（x64 SFX 經 7z 解壓，持久化 `rarreg.key`、`WinRar.ini`、`Themes`） | `rar.tw` 下載頁正則解析 + `win-rar.com` 官方檔自動檢查更新 |
+| `bucket/winrar-tw.json` | WinRAR 國際中文版 (`winrar-tw`) | `Shareware` | **官方靜默安裝版（需系統管理員權限）**，持久化 `rarreg.key` 與 `Themes` | `rar.tw` 下載頁正則解析 + `win-rar.com` 官方安裝檔自動檢查更新 |
 | `bucket/rustyfiles.json` | rustyfiles | `MIT` | 一般 per-user（x64 / ARM64 Portable ZIP，持久化 `data`） | GitHub Releases 自動檢查更新 |
 
 ### 官方來源
@@ -96,8 +96,14 @@ scoop install sallybucket/barenamer
 scoop install sallybucket/fluxdl
 scoop install sallybucket/folio-flow
 scoop install sallybucket/quiet-md
-scoop install sallybucket/winrar-tw
 scoop install sallybucket/rustyfiles
+```
+
+安裝需要系統管理員權限的套件（`winrar-tw` 官方安裝版）：
+
+```powershell
+# 若尚未安裝 sudo，請先執行 scoop install sudo（或直接於系統管理員 PowerShell 中執行）
+sudo scoop install sallybucket/winrar-tw
 ```
 
 更新所有套件：
@@ -191,10 +197,17 @@ HKEY_CURRENT_USER\Software\Sally
 - 提供 `quiet` CLI 指令（供終端與 AI Agent 讀寫筆記）、`quiet-md` GUI 啟動別名以及「Quiet」開始功能表捷徑。
 - 設定、資料夾清單、日誌、快取與同步登入狀態持久化於 Scoop `persist\quiet-md\data`，實際筆記庫仍保留於使用者指定資料夾。
 
-### 14. WinRAR 國際中文版 (`winrar-tw`)
+### 14. WinRAR 國際中文版 (`winrar-tw`)（官方靜默安裝版）
 
-- 直接追蹤台灣官方網站 `https://rar.tw/download.html` 的 64 位元國際中文版版本與檔名，並從官方 `win-rar.com` 下載對應 SFX 安裝包經 `7z` 免安裝解壓（建議先安裝 `scoop install 7zip`）。
-- 註冊 `Rar.exe`、`UnRAR.exe`、`WinRAR.exe` 指令 Shims 與「WinRAR」開始功能表捷徑，並持久化 `rarreg.key`、`WinRar.ini` 與 `Themes` 目錄；如需檔案總管右鍵選單，請於 WinRAR「選項 → 設定 → 整合」內手動勾選。
+- **為何採用官方安裝版而非免安裝解壓版**：WinRAR 的 Windows 檔案總管右鍵選單（`RarExt.dll`）與副檔名關聯屬於系統級（`HKLM`）註冊；純免安裝解壓不會自動註冊系統整合，且手動註冊後在 Scoop 升級時易受 `explorer.exe` 鎖檔影響。因此本 Manifest 採用**官方安裝程式靜默安裝**（`/s /d$dir`）並於卸載時呼叫原廠 `Uninstall.exe /s`，完整支援右鍵選單、副檔名關聯與乾淨升級卸載。
+- **需要系統管理員權限**：安裝、更新與解除安裝皆須使用系統管理員權限（建議安裝 `scoop install sudo`）：
+  ```powershell
+  sudo scoop install sallybucket/winrar-tw
+  sudo scoop update winrar-tw
+  sudo scoop uninstall winrar-tw
+  ```
+- **設定與授權檔保留**：本版不建立 `WinRar.ini`，使用者偏好設定直接儲存在原廠預設的 `HKCU\Software\WinRAR`；授權檔 `rarreg.key` 與自訂佈景主題 `Themes` 會持久化於 Scoop `persist\winrar-tw\`，升級時自動保留。
+- **若曾安裝舊版免安裝 `winrar-tw`**：請先執行 `scoop uninstall winrar-tw`，確認移除後再執行 `scoop update && sudo scoop install sallybucket/winrar-tw`（若先前 `persist\winrar-tw` 內留有 `WinRar.ini`，可自行視需求備份或刪除）。
 
 ### 15. rustyfiles
 
