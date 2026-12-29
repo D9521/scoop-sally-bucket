@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **18 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **19 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -20,6 +20,7 @@
 16. **Folio Flow** — 基於 Rust、PDFium 與 Iced 打造的輕量流暢 PDF 閱讀、向量標註與頁面編輯工具。
 17. **Quiet (`quiet-md`)** — 基於 Rust + GPUI 打造的輕量高效能本地筆記與白板工具，內建 `quiet` CLI 支援與 AI Agent 協作。
 18. **WinRAR 國際中文版 (`winrar-tw`)** — 經典全功能壓縮與解壓縮工具（官方繁體／國際中文版，支援 RAR／ZIP／7z 等格式）。
+19. **rustyfiles** — 以 Rust + GPUI 原生打造的高速現代化 Windows 檔案管理器（支援多頁籤、雙面板、壓縮檔直開與空白鍵快速預覽）。
 
 ## 套件清單
 
@@ -43,6 +44,7 @@
 | `bucket/folio-flow.json` | Folio Flow | `MIT` | 一般 per-user（x64 Portable ZIP，含 `folio-flow` CLI 別名） | GitHub Releases + 官方 `.sha256` 校驗檔 |
 | `bucket/quiet-md.json` | Quiet (`quiet-md`) | `MIT` | 一般 per-user（x64 Portable ZIP，預設便攜模式持久化 `data`，含 `quiet` CLI） | GitHub Releases + 官方 `.sha256` 校驗檔 |
 | `bucket/winrar-tw.json` | WinRAR 國際中文版 (`winrar-tw`) | `Shareware` | 一般 per-user（x64 SFX 經 7z 解壓，持久化 `rarreg.key`、`WinRar.ini`、`Themes`） | `rar.tw` 下載頁正則解析 + `win-rar.com` 官方檔自動檢查更新 |
+| `bucket/rustyfiles.json` | rustyfiles | `MIT` | 一般 per-user（x64 / ARM64 Portable ZIP，持久化 `data`） | GitHub Releases 自動檢查更新 |
 
 ### 官方來源
 
@@ -64,6 +66,7 @@
 - Folio Flow：https://github.com/kelsoz/Folio-Flow （官網：https://kelsoz.github.io/Folio-Flow/）
 - Quiet (`quiet-md`)：https://github.com/s1dashu/quiet-md （官網：https://quiet.md）
 - WinRAR 國際中文版 (`winrar-tw`)：https://rar.tw/ （下載來源：`https://www.win-rar.com/fileadmin/winrar-versions/`）
+- rustyfiles：https://github.com/gelenmedya/rustyfiles （官網：https://rustyfiles.com）
 
 ## 快速加入 Bucket 與安裝
 
@@ -94,6 +97,7 @@ scoop install sallybucket/fluxdl
 scoop install sallybucket/folio-flow
 scoop install sallybucket/quiet-md
 scoop install sallybucket/winrar-tw
+scoop install sallybucket/rustyfiles
 ```
 
 更新所有套件：
@@ -191,6 +195,11 @@ HKEY_CURRENT_USER\Software\Sally
 
 - 直接追蹤台灣官方網站 `https://rar.tw/download.html` 的 64 位元國際中文版版本與檔名，並從官方 `win-rar.com` 下載對應 SFX 安裝包經 `7z` 免安裝解壓（建議先安裝 `scoop install 7zip`）。
 - 註冊 `Rar.exe`、`UnRAR.exe`、`WinRAR.exe` 指令 Shims 與「WinRAR」開始功能表捷徑，並持久化 `rarreg.key`、`WinRar.ini` 與 `Themes` 目錄；如需檔案總管右鍵選單，請於 WinRAR「選項 → 設定 → 整合」內手動勾選。
+
+### 15. rustyfiles
+
+- 採用官方 Windows x64 / ARM64 Portable ZIP（內含 `.portable` 標記檔），提供 `rustyfiles.exe` 指令入口與「rustyfiles」開始功能表捷徑。
+- 設定資料持久化至 Scoop `persist\rustyfiles\data`，升級版本時完整保留；若曾於設定中啟用「取代預設檔案總管」或「開啟／儲存對話框」，建議於解除安裝前先在設定中關閉該選項。
 
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
@@ -315,6 +324,7 @@ scoop-sally-bucket/
 │  ├─ pulse.json
 │  ├─ quiet-md.json
 │  ├─ rpg-vx-ace-rtp.json
+│  ├─ rustyfiles.json
 │  ├─ sally.json
 │  ├─ winhance.json
 │  └─ winrar-tw.json
@@ -332,7 +342,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每三小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 17 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 18 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
