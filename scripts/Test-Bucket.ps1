@@ -88,3 +88,38 @@ if (($rtp.uninstaller.script -join ' ') -notmatch 'unins000\.exe') {
 
 Write-Host 'PASS: Sally manifest is valid and initialized.' -ForegroundColor Green
 Write-Host 'PASS: RPG Maker VX Ace RTP manifest is valid, uses the official URL, has a pinned SHA-256, and requires global installation.' -ForegroundColor Green
+
+# Generic checks across all bucket manifests
+$manifestFiles = Get-ChildItem -LiteralPath $BucketPath -Filter '*.json' | Sort-Object Name
+foreach ($file in $manifestFiles) {
+    $m = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json
+    if (-not $m.version) {
+        throw "$($file.Name) is missing a version field."
+    }
+
+    $hashes = @()
+    if ($m.hash) { $hashes += @($m.hash) }
+    if ($m.architecture) {
+        foreach ($archProp in $m.architecture.PSObject.Properties) {
+            if ($archProp.Value.hash) { $hashes += @($archProp.Value.hash) }
+        }
+    }
+    if ($hashes.Count -eq 0) {
+        throw "$($file.Name) has no hash entries."
+    }
+    foreach ($h in $hashes) {
+        if ($h -notmatch '^(sha256:)?[a-fA-F0-9]{64}$') {
+            throw "$($file.Name) has an invalid SHA-256 hash: '$h'"
+        }
+    }
+
+    # Guard against checkver.github regexes that only match GitHub HTML URLs and fail on API $.tag_name
+    if ($m.checkver -and $m.checkver -isnot [string] -and $m.checkver.github -and $m.checkver.regex) {
+        $re = $m.checkver.regex
+        if ($re -match 'releases/tag/' -and $re -notmatch '\|\^') {
+            throw "$($file.Name) checkver.regex requires 'releases/tag/' without a '^' alternative and will fail in GitHub Actions API mode."
+        }
+    }
+}
+
+Write-Host "PASS: All $($manifestFiles.Count) bucket manifests passed JSON, SHA-256, and checkver API-compatibility checks." -ForegroundColor Green

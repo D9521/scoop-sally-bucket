@@ -1,0 +1,50 @@
+{
+    "version": "7.30",
+    "description": "WinRAR Traditional Chinese (International Chinese) edition — powerful archive manager",
+    "homepage": "https://rar.tw/",
+    "license": {
+        "identifier": "Shareware",
+        "url": "https://www.win-rar.com/gtb_priv.html?&L=0"
+    },
+    "notes": [
+        "Set up Windows Explorer context menu within WinRAR Settings -> Integration.",
+        "Place your 'rarreg.key' license file in '$persist_dir\\rarreg.key' to persist registration across Scoop updates."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://www.win-rar.com/fileadmin/winrar-versions/winrar-x64-730tc.exe#/dl.7z",
+            "hash": "55264bc2b4a9c8e7397548520f75f6d3b63d764aa91c685e27646967dae2eb33"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\rarreg.key\")) { New-Item \"$dir\\rarreg.key\" | Out-Null }",
+        "if (!(Test-Path \"$persist_dir\\WinRar.ini\")) { New-Item \"$dir\\WinRar.ini\" | Out-Null }"
+    ],
+    "bin": [
+        "Rar.exe",
+        "UnRAR.exe",
+        "WinRAR.exe"
+    ],
+    "shortcuts": [
+        [
+            "WinRAR.exe",
+            "WinRAR"
+        ]
+    ],
+    "persist": [
+        "rarreg.key",
+        "WinRar.ini",
+        "Themes"
+    ],
+    "checkver": {
+        "url": "https://rar.tw/download.html",
+        "regex": "download\\.php\\?file=(?<file>winrar-x64-[^\"']+tc\\.exe)[^>]*>WinRAR\\s+([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://www.win-rar.com/fileadmin/winrar-versions/$matchFile#/dl.7z"
+            }
+        }
+    }
+}
