@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **20 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **21 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -22,6 +22,7 @@
 18. **WinRAR 國際中文版 (`winrar-tw`)** — 經典全功能壓縮與解壓縮工具（官方繁體／國際中文版，支援 RAR／ZIP／7z 等格式）。
 19. **rustyfiles** — 以 Rust + GPUI 原生打造的高速現代化 Windows 檔案管理器（支援多頁籤、雙面板、壓縮檔直開與空白鍵快速預覽）。
 20. **DoujinVault** — 以 Rust + Slint 打造的免費離線 Windows 本地同人本／漫畫庫管理與閱讀軟體。
+21. **SwiftView** — 以 Rust + Win32 + Direct2D 打造的極致輕量、毫秒秒開、零廣告 Windows 原生圖片與漫畫瀏覽器。
 
 ## 套件清單
 
@@ -47,6 +48,7 @@
 | `bucket/winrar-tw.json` | WinRAR 國際中文版 (`winrar-tw`) | `Shareware` | **官方靜默安裝版（需系統管理員權限）**，持久化 `rarreg.key` 與 `Themes` | `rar.tw` 下載頁正則解析 + `win-rar.com` 官方安裝檔自動檢查更新 |
 | `bucket/rustyfiles.json` | rustyfiles | `MIT` | 一般 per-user（x64 / ARM64 Portable ZIP，持久化 `data`） | GitHub Releases 自動檢查更新 |
 | `bucket/doujinvault.json` | DoujinVault | `GPL-3.0-only` | 一般 per-user（x64 ZIP，自動啟用便攜模式並持久化 `data`） | GitHub Releases + 官方 `SHA256SUMS.txt` |
+| `bucket/swiftview.json` | SwiftView | `MIT` | 一般 per-user（x64 單檔免安裝 ZIP） | GitHub Releases + 官方 `SHA256SUMS.txt` |
 
 ### 官方來源
 
@@ -70,6 +72,7 @@
 - WinRAR 國際中文版 (`winrar-tw`)：https://rar.tw/ （下載來源：`https://www.win-rar.com/fileadmin/winrar-versions/`）
 - rustyfiles：https://github.com/gelenmedya/rustyfiles （官網：https://rustyfiles.com）
 - DoujinVault：https://github.com/D9521/DoujinVault
+- SwiftView：https://github.com/D9521/SwiftView
 
 ## 快速加入 Bucket 與安裝
 
@@ -101,6 +104,7 @@ scoop install sallybucket/folio-flow
 scoop install sallybucket/quiet-md
 scoop install sallybucket/rustyfiles
 scoop install sallybucket/doujinvault
+scoop install sallybucket/swiftview
 ```
 
 安裝需要系統管理員權限的套件（`winrar-tw` 官方安裝版）：
@@ -223,6 +227,12 @@ HKEY_CURRENT_USER\Software\Sally
 - 採用官方 Windows x64 ZIP 並於安裝階段自動建立 `portable` 標記檔啟用可攜模式，提供 `doujinvault.exe` 指令入口與「DoujinVault」開始功能表捷徑。
 - 資料庫、縮圖快取、標籤與閱讀進度預設持久化至 Scoop `persist\doujinvault\data`，升級時完整保留；`autoupdate` 同步驗證官方 `SHA256SUMS.txt`。
 - 如需啟用選配 `.pdf` 漫畫閱讀支援，可自行將 Windows x64 `pdfium.dll` 放置於 `doujinvault.exe` 同層目錄。
+
+### 17. SwiftView
+
+- 採用官方 Windows x64 ZIP（單一原生執行檔 `swiftview.exe`，零外部執行期依賴），提供 `swiftview.exe` 指令入口與「SwiftView」開始功能表捷徑。
+- 設定檔儲存於 `%LOCALAPPDATA%\SwiftView\config.toml`（升級時不受影響）；`autoupdate` 同步驗證官方 `SHA256SUMS.txt`。
+- 內建免解壓直讀 ZIP／CBZ／7Z／CB7；如需 RAR／CBR 壓縮檔直讀支援，可將 `UnRAR64.dll` 放置於 `swiftview.exe` 同層目錄。
 
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
@@ -350,6 +360,7 @@ scoop-sally-bucket/
 │  ├─ rpg-vx-ace-rtp.json
 │  ├─ rustyfiles.json
 │  ├─ sally.json
+│  ├─ swiftview.json
 │  ├─ winhance.json
 │  └─ winrar-tw.json
 ├─ scripts/
@@ -366,7 +377,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每三小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 19 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 20 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
