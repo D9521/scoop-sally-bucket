@@ -47,7 +47,7 @@
 | `bucket/quiet-md.json` | Quiet (`quiet-md`) | `MIT` | 一般 per-user（x64 Portable ZIP，預設便攜模式持久化 `data`，含 `quiet` CLI） | GitHub Releases + 官方 `.sha256` 校驗檔 |
 | `bucket/winrar-tw.json` | WinRAR 國際中文版 (`winrar-tw`) | `Shareware` | **官方靜默安裝版（需系統管理員權限）**，持久化 `rarreg.key` 與 `Themes` | `rar.tw` 下載頁正則解析 + `win-rar.com` 官方安裝檔自動檢查更新 |
 | `bucket/rustyfiles.json` | rustyfiles | `MIT` | 一般 per-user（x64 / ARM64 Portable ZIP，持久化 `data`） | GitHub Releases 自動檢查更新 |
-| `bucket/doujinvault.json` | DoujinVault | `GPL-3.0-only` | 一般 per-user（x64 ZIP，自動啟用便攜模式並持久化 `data`） | GitHub Releases + 官方 `SHA256SUMS.txt` |
+| `bucket/doujinvault.json` | DoujinVault | `GPL-3.0-only` | 一般 per-user（x64 ZIP，由應用內 `%LOCALAPPDATA%\DoujinVault` 與 `data_dir.conf` 跨更新管理資料目錄） | GitHub Releases + 官方 `SHA256SUMS.txt` |
 | `bucket/swiftview.json` | SwiftView | `MIT` | 一般 per-user（x64 單檔免安裝 ZIP） | GitHub Releases + 官方 `SHA256SUMS.txt` |
 
 ### 官方來源
@@ -224,8 +224,11 @@ HKEY_CURRENT_USER\Software\Sally
 
 ### 16. DoujinVault
 
-- 採用官方 Windows x64 ZIP 並於安裝階段自動建立 `portable` 標記檔啟用可攜模式，提供 `doujinvault.exe` 指令入口與「DoujinVault」開始功能表捷徑。
-- 資料庫、縮圖快取、標籤與閱讀進度預設持久化至 Scoop `persist\doujinvault\data`，升級時完整保留；`autoupdate` 同步驗證官方 `SHA256SUMS.txt`。
+- 採用官方 Windows x64 ZIP，提供 `doujinvault.exe` 指令入口與「DoujinVault」開始功能表捷徑，`autoupdate` 同步驗證官方 `SHA256SUMS.txt`。
+- **跨 Scoop 更新資料目錄管理（v1.2.0+）**：本 Manifest 不再建立 `portable` 標記檔或 `data` 目錄符號連結，避免鎖定便攜隔離模式而阻擋應用內自訂資料目錄功能。
+  - 預設資料目錄位於 `%LOCALAPPDATA%\DoujinVault`，與 Scoop 版本目錄（`apps\doujinvault\<version>\`）完全分離，升級時不會遺失資料。
+  - 可於應用內「**偏好設定 → 書庫與掃描 → 資料目錄與診斷日誌**」自由指定任意磁碟資料夾並一鍵安全遷移（指標保存在 `%LOCALAPPDATA%\DoujinVault\data_dir.conf`，跨 Scoop 更新持續生效，亦可隨時點「恢復預設」切回系統預設目錄）。
+  - 若原先由舊版 Scoop Manifest 將資料庫存放於 `persist\doujinvault\data`（且尚未建立 `data_dir.conf` 或系統預設庫），升級安裝時 `post_install` 會自動將該路徑寫入 `data_dir.conf` 無損銜接。
 - 如需啟用選配 `.pdf` 漫畫閱讀支援，可自行將 Windows x64 `pdfium.dll` 放置於 `doujinvault.exe` 同層目錄。
 
 ### 17. SwiftView
