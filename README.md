@@ -1,6 +1,6 @@
 # Personal Scoop Bucket (`scoop-sally-bucket`)
 
-這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **21 款軟體套件**：
+這是個人維護的 Windows Scoop Bucket（對應倉庫：`https://github.com/D9521/scoop-sally-bucket`），目前共收錄 **22 款軟體套件**：
 
 1. **Sally** — 輕量、鍵盤優先的雙面板 Windows 檔案管理器。
 2. **RPG Maker VX Ace RTP** — RPG Maker VX Ace 遊戲所需的官方 Runtime Package。
@@ -23,6 +23,7 @@
 19. **rustyfiles** — 以 Rust + GPUI 原生打造的高速現代化 Windows 檔案管理器（支援多頁籤、雙面板、壓縮檔直開與空白鍵快速預覽）。
 20. **DoujinVault** — 以 Rust + Slint 打造的免費離線 Windows 本地同人本／漫畫庫管理與閱讀軟體。
 21. **SwiftView** — 以 Rust + Win32 + Direct2D 打造的極致輕量、毫秒秒開、零廣告 Windows 原生圖片與漫畫瀏覽器。
+22. **哈Gemi (`ha-gemi` / DesktopGeminiGirl)** — 支援螢幕感知、語音對話與 Live2D／WebP 動態立繪的 Google Gemini AI 桌面寵物。
 
 ## 套件清單
 
@@ -49,6 +50,7 @@
 | `bucket/rustyfiles.json` | rustyfiles | `MIT` | 一般 per-user（x64 / ARM64 Portable ZIP，持久化 `data`） | GitHub Releases 自動檢查更新 |
 | `bucket/doujinvault.json` | DoujinVault | `GPL-3.0-only` | 一般 per-user（x64 ZIP，由應用內 `%LOCALAPPDATA%\DoujinVault` 與 `data_dir.conf` 跨更新管理資料目錄） | GitHub Releases + 官方 `SHA256SUMS.txt` |
 | `bucket/swiftview.json` | SwiftView | `MIT` | 一般 per-user（x64 單檔免安裝 ZIP） | GitHub Releases + 官方 `SHA256SUMS.txt` |
+| `bucket/ha-gemi.json` | 哈Gemi (`ha-gemi`) | `GPL-3.0-only` | 一般 per-user（x64 ZIP，持久化 `config.json` 與 `data` 並設定 `HAGEMI_DATA_DIR`） | GitHub Releases 自動檢查更新 |
 
 ### 官方來源
 
@@ -73,6 +75,7 @@
 - rustyfiles：https://github.com/gelenmedya/rustyfiles （官網：https://rustyfiles.com）
 - DoujinVault：https://github.com/D9521/DoujinVault
 - SwiftView：https://github.com/D9521/SwiftView
+- 哈Gemi (`ha-gemi` / DesktopGeminiGirl)：https://github.com/LYW199911/DesktopGeminiGirl
 
 ## 快速加入 Bucket 與安裝
 
@@ -105,6 +108,7 @@ scoop install sallybucket/quiet-md
 scoop install sallybucket/rustyfiles
 scoop install sallybucket/doujinvault
 scoop install sallybucket/swiftview
+scoop install sallybucket/ha-gemi
 ```
 
 安裝需要系統管理員權限的套件（`winrar-tw` 官方安裝版）：
@@ -237,6 +241,12 @@ HKEY_CURRENT_USER\Software\Sally
 - 設定檔儲存於 `%LOCALAPPDATA%\SwiftView\config.toml`（升級時不受影響）；`autoupdate` 同步驗證官方 `SHA256SUMS.txt`。
 - 內建免解壓直讀 ZIP／CBZ／7Z／CB7；如需 RAR／CBR 壓縮檔直讀支援，可將 `UnRAR64.dll` 放置於 `swiftview.exe` 同層目錄。
 
+### 18. 哈Gemi (`ha-gemi` / DesktopGeminiGirl)
+
+- 採用官方 Windows x64 ZIP（`extract_dir: "Ha-Gemi"`），提供 `Ha-Gemi.exe`、`Ha-Gemi-Dynamic.exe` 指令入口與「Ha-Gemi」開始功能表捷徑。
+- 透過 `persist` 與 `env_set` 自動持久化 `config.json` 並將使用者環境變數 `HAGEMI_DATA_DIR` 指向 `persist\ha-gemi\data`，確保升級版本時 API 設定、記憶（`memory.json`）、活動紀錄（`activity.db`）、計時器與 Token 統計資料完整保留。
+- 支援 Google Antigravity 免 Key 訂閱通道、Google AI Studio、Vertex AI 與 OpenAI 相容介面；建議由 Scoop 統一升級維護。
+
 ## 安裝 RPG Maker VX Ace RTP（重要）
 
 RTP 與一般 Scoop 套件不同。官方 `Setup.exe` 會把 runtime 安裝到共用的 Program Files (x86) 位置，並註冊系統級資訊；因此本 Manifest **會拒絕一般 per-user 安裝**，要求使用 Scoop global install。
@@ -353,6 +363,7 @@ scoop-sally-bucket/
 │  ├─ folio-flow.json
 │  ├─ fushi.json
 │  ├─ geek-uninstaller.json
+│  ├─ ha-gemi.json
 │  ├─ lanraragi.json
 │  ├─ linguagacha.json
 │  ├─ locale-emulator.json
@@ -380,7 +391,7 @@ scoop-sally-bucket/
 
 - `.github/workflows/ci.yml`：在 push 與 PR 時自動驗證 Bucket 內的 Manifest 結構與格式。
 - `.github/workflows/excavator.yml`：每三小時執行 Scoop 官方自動維護工作流程：
-  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 20 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
+  - 除 `rpg-vx-ace-rtp` 固定為 Ver. 1.00（不設 `checkver`／`autoupdate`）外，其餘 21 款套件皆已配置 `checkver` 與 `autoupdate`，可自動追蹤上游新版本並更新 URL 與 SHA-256。
   - 若需要即時更新，也可在 GitHub Actions 頁面手動觸發 **Excavator → Run workflow**。
 
 ## 安全原則
